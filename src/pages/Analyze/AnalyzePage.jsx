@@ -9,6 +9,7 @@ import {
   HelpCircle,
   Clock,
   Sparkles,
+  FlaskConical,
   ChevronRight,
   Copy,
   Check,
@@ -28,9 +29,11 @@ const Waterfall = lazy(() => import('../../components/waterfall/Waterfall'));
 const PerformanceDetective = lazy(() => import('../../components/detective/PerformanceDetective'));
 const AIAnalysis = lazy(() => import('../../components/ai/AIAnalysis'));
 const AIInlineInsight = lazy(() => import('../../components/ai/AIInlineInsight'));
+const SimulationPanel = lazy(() => import('../../components/simulation/SimulationPanel'));
 
 import LoadingState from '../../components/common/LoadingState';
 import EmptyState from '../../components/common/EmptyState';
+import ErrorState from '../../components/common/ErrorState';
 import SuccessState from '../../components/common/SuccessState';
 
 import {
@@ -309,13 +312,26 @@ export function AnalyzePage() {
             Analyze
           </Button>
         </form>
-        {(inputError || analysisError) && (
-          <p className="mt-2 text-xs text-status-error">{inputError || analysisError}</p>
+        {inputError && (
+          <p className="mt-2 text-xs text-status-error">{inputError}</p>
         )}
       </div>
 
       {/* Main Workspace Body */}
-      {!analyzingUrl && !isLoading ? (
+      {status === 'error' && analysisError && !isLoading ? (
+        <ErrorState
+          errorDetails={analysisError}
+          onRetry={
+            inputUrl.trim() || urlParam
+              ? () => {
+                  const raw = (inputUrl.trim() || urlParam).trim();
+                  const formatted = raw.match(/^https?:\/\//) ? raw : `https://${raw}`;
+                  startAnalysis(formatted, selectedStrategy);
+                }
+              : undefined
+          }
+        />
+      ) : !analyzingUrl && !isLoading ? (
         /* Initial / Empty State */
         <EmptyState
           title="Analyze a website"
@@ -403,6 +419,12 @@ export function AnalyzePage() {
                   icon={<Sparkles className="w-3.5 h-3.5 text-status-info" />}
                 >
                   AI Insights
+                </TabTrigger>
+                <TabTrigger
+                  value="simulate"
+                  icon={<FlaskConical className="w-3.5 h-3.5 text-status-warning" />}
+                >
+                  Simulate
                 </TabTrigger>
               </TabList>
             </div>
@@ -676,6 +698,24 @@ export function AnalyzePage() {
                   findingCount={detectiveSummary.total}
                   state={ai.overall}
                   onAnalyze={ai.runOverall}
+                />
+              </Suspense>
+            </TabContent>
+
+            {/* TAB 6: SIMULATION (Lazy-Loaded Modeled Performance Projection) */}
+            <TabContent value="simulate">
+              <Suspense
+                fallback={
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {[0, 1].map((idx) => (
+                      <SkeletonCard key={idx} />
+                    ))}
+                  </div>
+                }
+              >
+                <SimulationPanel
+                  metrics={performanceMetrics}
+                  resources={resources}
                 />
               </Suspense>
             </TabContent>

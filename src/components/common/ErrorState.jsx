@@ -4,20 +4,31 @@ import { cn } from '../../lib/utils';
 import Button from '../ui/Button';
 
 export function ErrorState({
-  title = "Something went wrong. We couldn't analyze this website.",
-  description = 'The target host may be unreachable, rejecting automated probes, or encountering SSL handshake failure.',
-  errorDetails = 'ERR_CONNECTION_TIMED_OUT: TCP SYN timeout after 15000ms',
+  title = "We couldn't analyze this website.",
+  description = 'The target URL may be unreachable, rate-limited by PageSpeed Insights, or timed out.',
+  errorDetails = '',
   onRetry,
   className,
 }) {
   return (
     <div
+      role="alert"
       className={cn(
-        'w-full max-w-lg mx-auto my-12 p-6 sm:p-8 rounded-lg border border-status-error/30 bg-status-error/5 text-center space-y-5',
+        'w-full max-w-lg mx-auto my-10 p-6 sm:p-8 rounded-lg border text-center space-y-5',
         className
       )}
+      style={{
+        borderColor: 'color-mix(in srgb, var(--error) 35%, transparent)',
+        backgroundColor: 'color-mix(in srgb, var(--error) 7%, var(--surface))',
+      }}
     >
-      <div className="inline-flex items-center justify-center p-3 rounded-full bg-status-error/10 text-status-error border border-status-error/20">
+      <div
+        className="inline-flex items-center justify-center p-3 rounded-full text-status-error border"
+        style={{
+          borderColor: 'color-mix(in srgb, var(--error) 35%, transparent)',
+          backgroundColor: 'color-mix(in srgb, var(--error) 14%, transparent)',
+        }}
+      >
         <AlertTriangle className="w-6 h-6" />
       </div>
 
@@ -31,13 +42,16 @@ export function ErrorState({
       </div>
 
       {errorDetails && (
-        <div className="p-3 bg-background/80 rounded border border-status-error/20 text-left font-mono text-[11px] text-status-error overflow-x-auto">
+        <div
+          className="p-3 bg-background rounded border text-left font-mono text-[11px] text-status-error overflow-x-auto"
+          style={{ borderColor: 'color-mix(in srgb, var(--error) 30%, transparent)' }}
+        >
           <code>&gt; {errorDetails}</code>
         </div>
       )}
 
       {onRetry && (
-        <div className="pt-2">
+        <div className="pt-1">
           <Button
             variant="danger"
             size="md"

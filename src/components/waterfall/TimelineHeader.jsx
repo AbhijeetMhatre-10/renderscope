@@ -5,7 +5,7 @@ export function TimelineHeader({ ticks = [], milestones = [], timelineWidthPx })
   return (
     <div className="flex items-stretch border-b border-border bg-surface-elevated text-[10px] font-mono text-text-muted select-none">
       {/* Sticky Left Column Header */}
-      <div className="sticky left-0 z-20 w-56 sm:w-64 shrink-0 px-3 py-2.5 bg-surface-elevated border-r border-border flex items-center justify-between uppercase tracking-wider">
+      <div className="sticky left-0 z-20 w-40 sm:w-64 shrink-0 px-2.5 sm:px-3 py-2.5 bg-surface-elevated border-r border-border flex items-center justify-between uppercase tracking-wider">
         <span>Resource</span>
         <span>Status</span>
       </div>

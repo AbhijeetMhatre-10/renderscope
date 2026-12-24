@@ -15,7 +15,7 @@ function ThemeSync({ children }) {
 
 function LenisScrollProvider({ children }) {
   useEffect(() => {
-    const lenis = initLenis();
+    initLenis();
     return () => {
       destroyLenis();
     };

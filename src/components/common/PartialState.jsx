@@ -1,5 +1,5 @@
 import React from 'react';
-import { Info, HelpCircle } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import Badge from '../ui/Badge';
 

@@ -40,7 +40,7 @@ import useReplay from '../../hooks/useReplay';
 const ResourceDetails = lazy(() => import('./ResourceDetails'));
 const ReplayControls = lazy(() => import('./ReplayControls'));
 
-const LEFT_COL_WIDTH_SM = 224; // w-56
+const LEFT_COL_WIDTH_SM = 160; // w-40 on mobile for wider visible timeline
 const LEFT_COL_WIDTH_MD = 256; // sm:w-64
 const RIGHT_COL_WIDTH = 128; // w-32
 
@@ -374,6 +374,10 @@ export function Waterfall({
 
       {/* Main Waterfall Scroll Viewport */}
       <div className="relative rounded-lg border border-border bg-surface shadow-sm overflow-hidden">
+        <div className="sm:hidden px-3 py-1.5 border-b border-border-subtle bg-surface-elevated text-[10px] font-mono text-text-muted flex items-center justify-between">
+          <span>Swipe horizontally to inspect full timeline</span>
+          <span>Tap row for details</span>
+        </div>
         <div
           ref={scrollContainerRef}
           onMouseMove={handleTimelineMouseMove}

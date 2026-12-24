@@ -32,7 +32,7 @@ export function SkeletonCard({ className, ...props }) {
   );
 }
 
-export function SkeletonRow({ className, columns = 4, ...props }) {
+export function SkeletonRow({ className, ...props }) {
   return (
     <div
       className={cn(

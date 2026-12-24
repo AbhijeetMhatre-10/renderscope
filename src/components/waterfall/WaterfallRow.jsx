@@ -49,7 +49,7 @@ export const WaterfallRow = memo(function WaterfallRow({
     >
       {/* Sticky Resource Info Column */}
       <div
-        className={`sticky left-0 z-10 w-56 sm:w-64 shrink-0 px-3 py-2 border-r border-border flex items-center justify-between gap-2 transition-colors ${
+        className={`sticky left-0 z-10 w-40 sm:w-64 shrink-0 px-2.5 sm:px-3 py-2 border-r border-border flex items-center justify-between gap-1.5 sm:gap-2 transition-colors ${
           isSelected
             ? 'bg-surface-elevated'
             : isHovered
