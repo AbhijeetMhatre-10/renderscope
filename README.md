@@ -125,17 +125,16 @@ Replace each `PASTE_SCREENSHOT_URL_HERE` value with the URL for the correspondin
 
 | View | Preview |
 | --- | --- |
-| **Home** | ![RenderScope home page](PASTE_SCREENSHOT_URL_HERE) |
-| **Analysis loading — Packet Rush** | ![Packet Rush loading screen](PASTE_SCREENSHOT_URL_HERE) |
-| **Analysis loading — Render Pipeline** | ![Render Pipeline loading screen](PASTE_SCREENSHOT_URL_HERE) |
-| **Analysis overview** | ![Analysis overview and performance metrics](PASTE_SCREENSHOT_URL_HERE) |
-| **History** | ![Saved analysis history](PASTE_SCREENSHOT_URL_HERE) |
-| **Compare** | ![Before and after comparison](PASTE_SCREENSHOT_URL_HERE) |
-| **Waterfall** | ![Saved analysis waterfall](PASTE_SCREENSHOT_URL_HERE) |
-| **Resources** | ![Analysis resource list](PASTE_SCREENSHOT_URL_HERE) |
-| **Performance Detective** | ![Performance Detective findings](PASTE_SCREENSHOT_URL_HERE) |
-| **AI Insights** | ![AI performance insights](PASTE_SCREENSHOT_URL_HERE) |
-| **Simulation** | ![Modeled performance simulation](PASTE_SCREENSHOT_URL_HERE) |
+| **Home** | ![RenderScope home page](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091158/Screenshot_2026-12-24_at_9.20.34_AM_qziwus.png) |
+| **Analysis loading — Packet Rush** | ![Packet Rush loading screen](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091125/Screenshot_2026-12-24_at_9.20.42_AM_szz4v2.png) |
+| **Analysis loading — Render Pipeline** | ![Render Pipeline loading screen](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091226/Screenshot_2026-12-24_at_9.20.46_AM_lvnszn.png) |
+| **Analysis overview** | ![Analysis overview and performance metrics](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091163/Screenshot_2026-12-24_at_9.20.57_AM_hiuqkr.png) |
+| **History** | ![Saved analysis history](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091164/Screenshot_2026-12-24_at_9.21.01_AM_lqdrt6.png) |
+| **Compare** | ![Before and after comparison](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091164/Screenshot_2026-12-24_at_9.21.04_AM_kn7u0x.png) |
+| **Waterfall** | ![Saved analysis waterfall](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091169/Screenshot_2026-12-24_at_9.24.57_AM_sw5iz7.png) |
+| **Resources** | ![Analysis resource list](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091173/Screenshot_2026-12-24_at_9.25.00_AM_lqnx5e.png) |
+| **AI Insights** | ![AI performance insights](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091169/Screenshot_2026-12-24_at_9.25.04_AM_ahbzpa.png) |
+| **Simulation** | ![Modeled performance simulation](https://res.cloudinary.com/dsxvmhffb/image/upload/v1798091170/Screenshot_2026-12-24_at_9.25.16_AM_c6hdgm.png) |
 
 ---
 
