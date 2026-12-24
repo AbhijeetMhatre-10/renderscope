@@ -1,7 +1,7 @@
 import { formatBytes, formatDuration } from '../lib/utils';
 
 const AI_ENDPOINT = (import.meta.env.VITE_AI_ENDPOINT || '/api/ai').trim();
-const REQUEST_TIMEOUT_MS = 30000;
+const REQUEST_TIMEOUT_MS = 120000;
 const responseCache = new Map();
 
 function safeBytes(value) {
@@ -383,7 +383,11 @@ async function requestAiGateway(mode, payload, signal) {
   const controller = new AbortController();
   const onAbort = () => controller.abort();
   signal?.addEventListener('abort', onAbort, { once: true });
-  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  let timedOut = false;
+  const timeoutId = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
 
   try {
     const response = await fetch(AI_ENDPOINT, {
@@ -402,6 +406,13 @@ async function requestAiGateway(mode, payload, signal) {
   } catch (error) {
     if (signal?.aborted) {
       throw error;
+    }
+    if (timedOut) {
+      return {
+        ok: false,
+        fallback: true,
+        reason: `AI request timed out after ${REQUEST_TIMEOUT_MS / 1000} seconds`,
+      };
     }
     return {
       ok: false,

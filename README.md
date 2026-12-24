@@ -199,11 +199,11 @@ The values below are optional. Copy `.env.example` to `.env.local` and restart V
 | --- | --- | --- |
 | `VITE_PAGESPEED_API_KEY` | No | Optional key for Google PageSpeed Insights API requests. Because it uses the `VITE_` prefix, it is included in client-side code; apply API restrictions and do not use it for secrets. |
 | `VITE_PAGESPEED_TIMEOUT_MS` | No | PageSpeed request timeout in milliseconds. The example environment file sets this to `600000`; the application default when unset is `120000`. |
-| `GEMINI_API_KEY` | No | Server-side key used by the Vite `/api/ai` middleware for Gemini requests. Keep it private and do not rename it with a `VITE_` prefix. |
-| `GEMINI_MODEL` | No | Gemini model name used by the middleware. Defaults to `gemini-3.8-flash`. |
+| `GEMINI_API_KEY` | No | Server-side key used by the `/api/ai` endpoint for Gemini requests. On Vercel, add it as a server environment variable. Keep it private and do not rename it with a `VITE_` prefix. |
+| `GEMINI_MODEL` | No | Gemini model name used by the endpoint. Defaults to `gemini-3.8-flash`. |
 | `VITE_AI_ENDPOINT` | No | AI endpoint used by the frontend. Defaults to `/api/ai`. |
 
-Without a Gemini key, AI features use RenderScope's structured local fallback. For static production hosting, configure a server-side endpoint compatible with `/api/ai` if you want live Gemini responses; Vite middleware is not automatically included in a static frontend deployment.
+On Vercel, `api/ai.js` provides the server-side `/api/ai` function. Add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the Vercel project's environment variables, then redeploy. `VITE_AI_ENDPOINT` is embedded at build time and defaults to `/api/ai`. Other static hosts need their own server-side endpoint compatible with this API; the Vite middleware is only for development and preview.
 
 ---
 
@@ -211,9 +211,12 @@ Without a Gemini key, AI features use RenderScope's structured local fallback. F
 
 ```text
 .
+├── api/
+│   └── ai.js              # Vercel serverless endpoint for Gemini requests
 ├── public/                 # Static public assets
 ├── server/
-│   └── aiProxyPlugin.js    # Vite middleware for the optional Gemini endpoint
+│   ├── aiHandler.js        # Shared Gemini request handler
+│   └── aiProxyPlugin.js    # Vite dev/preview middleware
 └── src/
     ├── analysis/           # Performance finding engine and heuristic detectors
     ├── app/                # Router, lazy route loader, and providers
@@ -239,7 +242,7 @@ Without a Gemini key, AI features use RenderScope's structured local fallback. F
 ## 🔒 Security
 
 - Keep `.env.local` and any deployment secrets out of version control.
-- `GEMINI_API_KEY` is read by the Vite server middleware. Do not expose it through a `VITE_` variable or embed it in frontend code.
+- `GEMINI_API_KEY` is read by the server-side AI handler. Do not expose it through a `VITE_` variable or embed it in frontend code.
 - `VITE_PAGESPEED_API_KEY` is client-visible by design. Restrict its use in Google Cloud, and avoid using a credential with broader permissions.
 - In production, route Gemini requests through a server-side endpoint rather than exposing the key in a static frontend.
 
@@ -249,7 +252,7 @@ Without a Gemini key, AI features use RenderScope's structured local fallback. F
 
 RenderScope can generate three types of AI assistance: an overall website performance summary, an explanation of a specific finding, and an explanation of an individual resource. The frontend sends measured metrics and resource summaries to the configured AI endpoint.
 
-When running with the Vite middleware and a `GEMINI_API_KEY`, `/api/ai` forwards supported requests to Gemini. If the key is missing or the endpoint is unavailable, the app provides structured local insights based on the analysis data and heuristic findings.
+The Vite middleware serves `/api/ai` in development and preview; on Vercel, `api/ai.js` serves that route. Both forward supported requests to Gemini when `GEMINI_API_KEY` is configured. If the key is missing or the endpoint is unavailable, the app provides structured local insights based on the analysis data and heuristic findings.
 
 ---
 
@@ -272,6 +275,6 @@ The Simulation view models selected network and CPU conditions, browser caching,
 2. Deploy the generated `dist/` directory to a static hosting provider.
 3. Configure the host to serve `index.html` for application routes such as `/analyze`, `/history`, and `/compare`.
 4. Set any `VITE_` variables before building. These values are public in the generated client bundle.
-5. If live Gemini responses are required, deploy a server-side `/api/ai` endpoint and set `VITE_AI_ENDPOINT` to its URL. The Vite middleware is available in Vite development and preview; it is not part of the static `dist/` output.
+5. For Vercel, the `api/ai.js` function is deployed with the frontend. Add `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in Vercel's server environment variables, then redeploy. For other static hosts, deploy a compatible server-side `/api/ai` endpoint and set `VITE_AI_ENDPOINT` to its URL before building. The Vite middleware is only for development and preview.
 
 The PageSpeed Insights key is optional, and the AI insight fallback does not require a Gemini key.
