@@ -141,7 +141,7 @@ Replace each `PASTE_SCREENSHOT_URL_HERE` value with the URL for the correspondin
 
 ## 🚀 Live Demo
 
-No public demo URL is configured yet. Add the deployed application URL here when it is available.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://renderscope-snowy.vercel.app/)
 
 ---
 
