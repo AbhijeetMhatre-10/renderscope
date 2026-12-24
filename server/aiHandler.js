@@ -1,5 +1,5 @@
 const MAX_BODY_BYTES = 256 * 1024;
-const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
 
 function readJsonBody(req) {
   if (req.body !== undefined) {

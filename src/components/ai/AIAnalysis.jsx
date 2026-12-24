@@ -169,7 +169,7 @@ export function AIAnalysis({
               Synthesizing structured performance telemetry…
             </p>
             <p className="text-xs font-mono text-text-muted">
-              aiService → structured payload → Gemini 3.8 Flash → structured report
+              aiService → structured payload → Gemini 3.6 Flash → structured report
             </p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export function AIAnalysis({
               <span>
                 Running in <strong className="text-text-primary">Local Structured Mode</strong>{' '}
                 {data.fallbackReason === 'missing_api_key'
-                  ? '(add GEMINI_API_KEY in .env.local and restart Vite for live Gemini 3.8 Flash).'
+                  ? '(add GEMINI_API_KEY in .env.local and restart Vite for live Gemini 3.6 Flash).'
                   : `(${data.fallbackReason}).`}
               </span>
             </div>

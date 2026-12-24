@@ -200,7 +200,7 @@ The values below are optional. Copy `.env.example` to `.env.local` and restart V
 | `VITE_PAGESPEED_API_KEY` | No | Optional key for Google PageSpeed Insights API requests. Because it uses the `VITE_` prefix, it is included in client-side code; apply API restrictions and do not use it for secrets. |
 | `VITE_PAGESPEED_TIMEOUT_MS` | No | PageSpeed request timeout in milliseconds. The example environment file sets this to `600000`; the application default when unset is `120000`. |
 | `GEMINI_API_KEY` | No | Server-side key used by the `/api/ai` endpoint for Gemini requests. On Vercel, add it as a server environment variable. Keep it private and do not rename it with a `VITE_` prefix. |
-| `GEMINI_MODEL` | No | Gemini model name used by the endpoint. Defaults to `gemini-3.8-flash`. |
+| `GEMINI_MODEL` | No | Gemini model name used by the endpoint. Defaults to `gemini-3.6-flash`. |
 | `VITE_AI_ENDPOINT` | No | AI endpoint used by the frontend. Defaults to `/api/ai`. |
 
 On Vercel, `api/ai.js` provides the server-side `/api/ai` function. Add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the Vercel project's environment variables, then redeploy. `VITE_AI_ENDPOINT` is embedded at build time and defaults to `/api/ai`. Other static hosts need their own server-side endpoint compatible with this API; the Vite middleware is only for development and preview.

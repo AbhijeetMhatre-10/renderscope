@@ -438,7 +438,7 @@ export async function analyzeWebsiteOverall(
   const result = await requestAiGateway('overall', payload, signal);
 
   const normalized = result?.ok && result.data
-    ? normalizeOverallResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.8-flash' })
+    ? normalizeOverallResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.6-flash' })
     : buildFallbackOverall(payload, result?.reason || 'missing_api_key');
 
   responseCache.set(cacheKey, normalized);
@@ -458,7 +458,7 @@ export async function explainFinding(
   const result = await requestAiGateway('finding', payload, signal);
 
   const normalized = result?.ok && result.data
-    ? normalizeFindingResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.8-flash' })
+    ? normalizeFindingResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.6-flash' })
     : buildFallbackFinding(payload, result?.reason || 'missing_api_key');
 
   responseCache.set(cacheKey, normalized);
@@ -478,7 +478,7 @@ export async function explainResource(
   const result = await requestAiGateway('resource', payload, signal);
 
   const normalized = result?.ok && result.data
-    ? normalizeResourceResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.8-flash' })
+    ? normalizeResourceResponse(result.data, { source: result.source || 'gemini', model: result.model || 'gemini-3.6-flash' })
     : buildFallbackResource(payload, result?.reason || 'missing_api_key');
 
   responseCache.set(cacheKey, normalized);
